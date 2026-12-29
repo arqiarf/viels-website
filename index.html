@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VielS — Sewa Lapangan Badminton Online</title>
+  <meta
+    name="description"
+    content="Pesan lapangan badminton favoritmu dengan cepat, cek jadwal kosong secara real-time, dan langsung main bersama VielS."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a1d'/%3E%3Crect x='6' y='14' width='16' height='6.2' rx='3.1' transform='rotate(-52 6 14)' fill='%23ffffff'/%3E%3Crect x='12.5' y='22.8' width='16' height='6.2' rx='3.1' transform='rotate(-52 12.5 22.8)' fill='%23b8b8c0'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell" id="pageShell">
+    <!-- Floating Glass Navigation Pill -->
+    <header class="header">
+      <nav class="navbar" aria-label="Navigasi utama">
+        <a href="#home" class="brand" id="brandLink">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect
+              x="6"
+              y="14"
+              width="16"
+              height="6.2"
+              rx="3.1"
+              transform="rotate(-52 6 14)"
+              fill="url(#logoGradA)"
+            />
+            <rect
+              x="12.5"
+              y="22.8"
+              width="16"
+              height="6.2"
+              rx="3.1"
+              transform="rotate(-52 12.5 22.8)"
+              fill="url(#logoGradB)"
+            />
+            <defs>
+              <linearGradient id="logoGradA" x1="6" y1="14" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF" />
+                <stop offset="1" stop-color="#C9C9D1" />
+              </linearGradient>
+              <linearGradient id="logoGradB" x1="12.5" y1="22.8" x2="28.5" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ECECF0" />
+                <stop offset="1" stop-color="#A6A6AE" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-name" data-brand-name>VielS</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <button type="button" class="nav-link is-active" data-nav="Beranda" id="navHome">
+              Beranda
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-nav="Lapangan" id="navLapangan">
+              Lapangan
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-nav="Jadwal" id="navJadwal">
+              Jadwal
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-nav="Harga" id="navHarga">
+              Harga
+            </button>
+          </li>
+        </ul>
+
+        <div class="profile-menu">
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="mobileToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="profile-trigger"
+            id="profileTrigger"
+            aria-label="Buka menu akun"
+            aria-expanded="false"
+            aria-haspopup="menu"
+          >
+            <span class="avatar-circle">
+              <svg class="avatar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8.2" r="4.1" />
+                <path d="M4.6 19.6c0-3.7 3.3-6.1 7.4-6.1s7.4 2.4 7.4 6.1a.9.9 0 0 1-.9.9H5.5a.9.9 0 0 1-.9-.9Z" />
+              </svg>
+            </span>
+            <svg class="chevron-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6.2 8 10.2 12 6.2" />
+            </svg>
+          </button>
+
+          <div class="profile-dropdown" id="profileDropdown" role="menu">
+            <div class="dropdown-header">
+              <div class="dropdown-name">Akun Pemain</div>
+              <div class="dropdown-email" id="dropdownEmail">booking@viels.app</div>
+            </div>
+            <button type="button" class="dropdown-item" role="menuitem" data-action="Booking Saya">
+              Booking Saya
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" data-action="Riwayat Main">
+              Riwayat Main
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" data-action="Membership">
+              Membership
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitem" data-action="Masuk / Daftar">
+              Masuk / Daftar
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Navigasi mobile">
+      <button type="button" class="nav-link is-active" data-nav="Beranda">Beranda</button>
+      <button type="button" class="nav-link" data-nav="Lapangan">Lapangan</button>
+      <button type="button" class="nav-link" data-nav="Jadwal">Jadwal</button>
+      <button type="button" class="nav-link" data-nav="Harga">Harga</button>
+    </div>
+
+    <!-- Main Hero Section with Layered Glass Artwork -->
+    <section class="hero-wrapper" id="home">
+      <div class="bg-artwork" aria-hidden="true">
+        <svg
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="xMidYMid slice"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="topLeftGlow" cx="6%" cy="4%" r="48%">
+              <stop offset="0%" stop-color="#6e6e76" stop-opacity="0.34" />
+              <stop offset="42%" stop-color="#3c3c42" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#1b1b1e" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="sweepLeftGrad" x1="0%" y1="10%" x2="90%" y2="85%">
+              <stop offset="0%" stop-color="#9b9ba3" stop-opacity="0.36" />
+              <stop offset="28%" stop-color="#5e5e65" stop-opacity="0.26" />
+              <stop offset="68%" stop-color="#2a2a2e" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#151518" stop-opacity="0.05" />
+            </linearGradient>
+
+            <linearGradient id="rightTopDarkGrad" x1="15%" y1="0%" x2="95%" y2="75%">
+              <stop offset="0%" stop-color="#1f1f23" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#26262b" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="#18181b" stop-opacity="0.96" />
+            </linearGradient>
+
+            <linearGradient id="lowerWaveGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+              <stop offset="0%" stop-color="#5c5c64" stop-opacity="0.52" />
+              <stop offset="22%" stop-color="#35353a" stop-opacity="0.72" />
+              <stop offset="68%" stop-color="#1c1c1f" stop-opacity="0.94" />
+              <stop offset="100%" stop-color="#161619" stop-opacity="0.98" />
+            </linearGradient>
+
+            <radialGradient id="domeGrad" cx="30%" cy="22%" r="72%">
+              <stop offset="0%" stop-color="#4e4e56" stop-opacity="0.46" />
+              <stop offset="40%" stop-color="#2a2a2f" stop-opacity="0.74" />
+              <stop offset="100%" stop-color="#151518" stop-opacity="0.95" />
+            </radialGradient>
+
+            <linearGradient id="diagonalEdgeHighlight" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06" />
+              <stop offset="26%" stop-color="#c9c9d0" stop-opacity="0.28" />
+              <stop offset="48%" stop-color="#ffffff" stop-opacity="0.92" />
+              <stop offset="66%" stop-color="#e2e2e8" stop-opacity="0.72" />
+              <stop offset="86%" stop-color="#a6a6ae" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05" />
+            </linearGradient>
+
+            <linearGradient id="verticalEdgeHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+              <stop offset="38%" stop-color="#d4d4dc" stop-opacity="0.28" />
+              <stop offset="78%" stop-color="#76767e" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#1a1a1d" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="ribbonSheen" x1="100%" y1="12%" x2="10%" y2="95%">
+              <stop offset="0%" stop-color="#8b8b94" stop-opacity="0.28" />
+              <stop offset="45%" stop-color="#45454b" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#1c1c1f" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <rect width="1600" height="900" fill="url(#topLeftGlow)" />
+
+          <path
+            d="M 1365 -20 C 1220 190 1050 470 960 920 L 1640 920 L 1640 -20 Z"
+            fill="url(#sweepLeftGrad)"
+          />
+
+          <path
+            d="M 1390 -20 C 1295 160 1165 370 1152 630 C 1146 760 1185 860 1230 920 L 1640 920 L 1640 -20 Z"
+            fill="url(#rightTopDarkGrad)"
+          />
+
+          <path
+            d="M 1388 -20 C 1292 162 1162 372 1148 632 C 1144 720 1158 800 1190 920"
+            fill="none"
+            stroke="url(#verticalEdgeHighlight)"
+            stroke-width="2.2"
+          />
+
+          <path
+            d="M 1372 -10 C 1272 175 1148 380 1134 620 C 1126 740 1102 830 1068 920 L 820 920 C 905 640 1085 280 1278 -10 Z"
+            fill="url(#ribbonSheen)"
+            opacity="0.72"
+          />
+
+          <path
+            d="M 655 920 C 855 620 1190 405 1640 342 L 1640 920 Z"
+            fill="url(#lowerWaveGrad)"
+          />
+
+          <path
+            d="M 1640 375 C 1410 385 1230 560 1218 790 C 1216 838 1222 882 1234 920 L 1640 920 Z"
+            fill="url(#domeGrad)"
+          />
+
+          <path
+            d="M 1640 375 C 1410 385 1230 560 1218 790 C 1216 838 1222 882 1234 920"
+            fill="none"
+            stroke="rgba(255,255,255,0.12)"
+            stroke-width="1.2"
+          />
+
+          <path
+            d="M 655 920 C 855 620 1190 405 1640 342"
+            fill="none"
+            stroke="url(#diagonalEdgeHighlight)"
+            stroke-width="10"
+            opacity="0.1"
+          />
+
+          <path
+            d="M 655 920 C 855 620 1190 405 1640 342"
+            fill="none"
+            stroke="url(#diagonalEdgeHighlight)"
+            stroke-width="4.5"
+            opacity="0.18"
+          />
+
+          <path
+            d="M 655 920 C 855 620 1190 405 1640 342"
+            fill="none"
+            stroke="url(#diagonalEdgeHighlight)"
+            stroke-width="1.75"
+          />
+        </svg>
+      </div>
+
+      <div class="bg-vignette" aria-hidden="true"></div>
+
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-emblem" aria-hidden="true"></span>
+            <span class="badge-text">Booking Instan • Real-Time</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-title-line hero-title-line--primary">Booking Cepat.</span>
+            <span class="hero-title-line hero-title-line--secondary">Langsung Main.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Cek jadwal kosong, pilih lapangan terbaik, dan amankan slot main badmintonmu tanpa ribet.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="btnHeroBook">
+              <span>Booking Sekarang</span>
+              <svg class="btn-arrow" viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M3.5 9h10.5" />
+                <path d="M9.5 4.5 14 9l-4.5 4.5" />
+              </svg>
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="btnHeroCourts">
+              Lihat Lapangan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+      <!-- Lapangan Section -->
+      <section class="page-section" id="lapangan" aria-labelledby="lapanganHeading">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-badge">Pilihan Lapangan</div>
+            <h2 class="section-title" id="lapanganHeading">Pilih Lapangan Terbaikmu</h2>
+            <p class="section-subtitle">
+              Seluruh lapangan menggunakan karpet vinyl standar BWF dengan pencahayaan LED merata dan anti-silau.
+            </p>
+          </div>
+
+          <div class="courts-grid" id="courtsGrid">
+            <!-- Diisi dari config.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Jadwal Section -->
+      <section class="page-section" id="jadwal" aria-labelledby="jadwalHeading">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-badge">Cek Ketersediaan</div>
+            <h2 class="section-title" id="jadwalHeading">Jadwal &amp; Slot Lapangan</h2>
+            <p class="section-subtitle">
+              Pilih lapangan, tanggal, dan jam main yang tersedia. Kamu bisa memilih lebih dari satu slot sekaligus.
+            </p>
+          </div>
+
+          <div class="glass-card schedule-panel">
+            <div class="schedule-controls">
+              <div class="court-tabs" id="courtTabs" role="tablist" aria-label="Pilih lapangan">
+                <!-- Diisi dari config.js -->
+              </div>
+
+              <div class="date-control">
+                <label class="date-label" for="scheduleDate">Tanggal</label>
+                <input type="date" id="scheduleDate" class="field-input date-input" />
+              </div>
+            </div>
+
+            <div class="schedule-legend">
+              <span class="legend-item"><span class="legend-dot legend-dot--available"></span>Tersedia</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--selected"></span>Dipilih</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--booked"></span>Terisi</span>
+              <span class="legend-note" id="rateTypeBadge">Tarif Hari Kerja</span>
+            </div>
+
+            <div class="slots-grid" id="slotsGrid" aria-live="polite">
+              <!-- Diisi otomatis oleh script.js -->
+            </div>
+
+            <div class="schedule-summary">
+              <div class="summary-details">
+                <div class="summary-label">Ringkasan Pilihan</div>
+                <div class="summary-value" id="summarySelection">
+                  Belum ada slot dipilih — klik jam yang tersedia di atas.
+                </div>
+              </div>
+
+              <div class="summary-action">
+                <button type="button" class="btn-reset" id="btnResetSlots" hidden>
+                  Reset Pilihan
+                </button>
+                <div class="summary-price-wrap">
+                  <span class="summary-label">Estimasi Total</span>
+                  <strong class="summary-total" id="summaryTotal">Rp 0</strong>
+                </div>
+                <button type="button" class="btn btn-primary" id="btnProceedBooking" disabled>
+                  <span>Lanjut Booking</span>
+                  <svg class="btn-arrow" viewBox="0 0 18 18" aria-hidden="true">
+                    <path d="M3.5 9h10.5" />
+                    <path d="M9.5 4.5 14 9l-4.5 4.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Harga Section -->
+      <section class="page-section" id="harga" aria-labelledby="hargaHeading">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-badge">Tarif Transparan</div>
+            <h2 class="section-title" id="hargaHeading">Daftar Harga &amp; Paket</h2>
+            <p class="section-subtitle">
+              Tidak ada biaya tersembunyi. Pilih tarif reguler sesuai waktu bermain atau paket member bulanan lebih hemat.
+            </p>
+          </div>
+
+          <div class="pricing-grid" id="pricingGrid">
+            <!-- Diisi dari config.js -->
+          </div>
+
+          <div class="glass-card addons-bar">
+            <div class="addons-title">Sewa &amp; Perlengkapan Tambahan</div>
+            <div class="addons-list" id="addonsBarList">
+              <!-- Diisi dari config.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="page-section page-section--compact" id="faq" aria-labelledby="faqHeading">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-badge">Ketentuan &amp; Bantuan</div>
+            <h2 class="section-title" id="faqHeading">Pertanyaan Umum</h2>
+            <p class="section-subtitle">
+              Informasi singkat seputar pembayaran, perubahan jadwal, dan aturan bermain.
+            </p>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <!-- Diisi dari config.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="#home" class="brand">
+              <svg
+                class="brand-mark"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <rect
+                  x="6"
+                  y="14"
+                  width="16"
+                  height="6.2"
+                  rx="3.1"
+                  transform="rotate(-52 6 14)"
+                  fill="url(#footerLogoGradA)"
+                />
+                <rect
+                  x="12.5"
+                  y="22.8"
+                  width="16"
+                  height="6.2"
+                  rx="3.1"
+                  transform="rotate(-52 12.5 22.8)"
+                  fill="url(#footerLogoGradB)"
+                />
+                <defs>
+                  <linearGradient id="footerLogoGradA" x1="6" y1="14" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFFFFF" />
+                    <stop offset="1" stop-color="#C9C9D1" />
+                  </linearGradient>
+                  <linearGradient id="footerLogoGradB" x1="12.5" y1="22.8" x2="28.5" y2="29" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#ECECF0" />
+                    <stop offset="1" stop-color="#A6A6AE" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="brand-name" data-brand-name>VielS</span>
+            </a>
+            <p class="footer-tagline" id="footerTagline"></p>
+            <a href="mailto:booking@viels.app" class="footer-email" id="footerEmail">booking@viels.app</a>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Navigasi</h3>
+            <ul class="footer-links">
+              <li><a href="#home">Beranda</a></li>
+              <li><a href="#lapangan">Lapangan</a></li>
+              <li><a href="#jadwal">Jadwal</a></li>
+              <li><a href="#harga">Harga</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Jam Operasional</h3>
+            <ul class="footer-info" id="footerHours">
+              <!-- Diisi dari config.js -->
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Lokasi &amp; Kontak</h3>
+            <ul class="footer-info footer-contact" id="footerContact">
+              <!-- Diisi dari config.js -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span id="footerCopyright">&copy; 2026 VielS. Semua hak dilindungi.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Subtle Status Toast -->
+    <div class="section-toast" id="sectionToast" role="status" aria-live="polite">
+      <span class="toast-dot" aria-hidden="true"></span>
+      <span id="sectionToastText">Beranda</span>
+    </div>
+
+    <!-- Checkout Booking Modal -->
+    <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="modal-card modal-card--wide">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="bookingModalTitle">Konfirmasi Booking</h2>
+            <p class="modal-subtitle" id="bookingModalSubtitle">
+              Lengkapi data pemesan untuk menerbitkan kode booking.
+            </p>
+          </div>
+          <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Step 1: Form Checkout -->
+        <form class="modal-form" id="bookingForm">
+          <div class="modal-booking-summary">
+            <div class="modal-summary-row">
+              <span>Pilihan</span>
+              <strong id="modalSummaryCourt">—</strong>
+            </div>
+            <div class="modal-summary-row">
+              <span>Jadwal</span>
+              <strong id="modalSummarySlot">—</strong>
+            </div>
+            <div class="modal-summary-row modal-summary-row--total">
+              <span>Total Estimasi</span>
+              <strong id="modalSummaryTotal">Rp 0</strong>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="customerName">Nama Pemesan / Tim</label>
+              <input
+                id="customerName"
+                type="text"
+                class="field-input"
+                placeholder="Contoh: PB Maju Jaya"
+                required
+              />
+            </div>
+            <div>
+              <label class="field-label" for="customerPhone">No. WhatsApp</label>
+              <input
+                id="customerPhone"
+                type="tel"
+                class="field-input"
+                placeholder="0812xxxxxxxx"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="customerEmail">Email</label>
+            <input
+              id="customerEmail"
+              type="email"
+              class="field-input"
+              placeholder="kamu@email.com"
+              required
+            />
+          </div>
+
+          <div>
+            <div class="field-label">Tambahan (Opsional)</div>
+            <div class="addons-checkbox-grid" id="modalAddons">
+              <!-- Diisi dari config.js -->
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label">Metode Pembayaran</div>
+            <div class="payment-options" id="paymentOptions">
+              <!-- Diisi dari config.js -->
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary modal-submit">
+            <span>Buat Kode Booking</span>
+            <svg class="btn-arrow" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M3.5 9h10.5" />
+              <path d="M9.5 4.5 14 9l-4.5 4.5" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Step 2: Bukti / Struk Booking -->
+        <div class="receipt-view" id="bookingReceipt" hidden>
+          <div class="receipt-status">
+            <span class="receipt-check" aria-hidden="true">
+              <svg viewBox="0 0 20 20">
+                <path d="M4.5 10.5 8.2 14.2 15.5 6.8" />
+              </svg>
+            </span>
+            <div>
+              <div class="receipt-status-title">Kode Booking Siap</div>
+              <div class="receipt-code" id="receiptCode">VLS-0000</div>
+            </div>
+          </div>
+
+          <div class="modal-booking-summary receipt-details" id="receiptDetails">
+            <!-- Diisi otomatis setelah submit -->
+          </div>
+
+          <p class="receipt-note">
+            Lanjutkan dengan mengirim bukti booking ini ke WhatsApp admin untuk konfirmasi jadwal dan pembayaran.
+          </p>
+
+          <div class="receipt-actions">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary modal-submit"
+              id="btnSendWhatsApp"
+            >
+              <span>Kirim ke WhatsApp</span>
+              <svg class="btn-arrow" viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M3.5 9h10.5" />
+                <path d="M9.5 4.5 14 9l-4.5 4.5" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary modal-submit" data-close-modal>
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
