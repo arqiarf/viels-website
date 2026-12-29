@@ -166,7 +166,7 @@
     if (!el) return;
     const offset = targetId === 'home' ? 0 : -getNavOffset();
     if (lenis) {
-      lenis.scrollTo(el, { offset, duration: 1.05 });
+      lenis.scrollTo(el, { offset, duration: 0.85 });
     } else {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -860,13 +860,13 @@
   function initAnimations() {
     if (prefersReducedMotion) return;
 
-    // 1. Lenis Smooth Scroll
+    // 1. Lenis Smooth Scroll (crisp, responsive inertia)
     if (typeof window.Lenis === 'function') {
       lenis = new window.Lenis({
-        duration: 1.1,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.14,
+        wheelMultiplier: 1,
         smoothWheel: true,
-        touchMultiplier: 1.5,
+        touchMultiplier: 1.2,
       });
     }
 
@@ -924,7 +924,7 @@
         });
       });
 
-      // Subtle parallax depth across the curved glass background layers
+      // GPU-accelerated parallax on the outer artwork wrapper (prevents SVG re-rasterizing)
       const heroTrigger = {
         trigger: '#home',
         start: 'top top',
@@ -932,9 +932,8 @@
         scrub: true,
       };
 
-      gsap.to('#bgRibbonLayer', { y: -24, ease: 'none', scrollTrigger: heroTrigger });
-      gsap.to('#bgWaveLayer', { y: -48, ease: 'none', scrollTrigger: heroTrigger });
-      gsap.to('#heroCopy', { y: -38, opacity: 0.52, ease: 'none', scrollTrigger: heroTrigger });
+      gsap.to('#bgArtwork', { yPercent: 6, force3D: true, ease: 'none', scrollTrigger: heroTrigger });
+      gsap.to('#heroCopy', { y: -32, opacity: 0.58, force3D: true, ease: 'none', scrollTrigger: heroTrigger });
     } else if (lenis) {
       // Fallback RAF loop for Lenis when GSAP isn't available
       function raf(time) {
