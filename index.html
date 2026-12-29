@@ -11,7 +11,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a1d'/%3E%3Crect x='6' y='14' width='16' height='6.2' rx='3.1' transform='rotate(-52 6 14)' fill='%23ffffff'/%3E%3Crect x='12.5' y='22.8' width='16' height='6.2' rx='3.1' transform='rotate(-52 12.5 22.8)' fill='%23b8b8c0'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='6' y='14' width='16' height='6.2' rx='3.1' transform='rotate(-52 6 14)' fill='%23f4f4f5'/%3E%3Crect x='12.5' y='22.8' width='16' height='6.2' rx='3.1' transform='rotate(-52 12.5 22.8)' fill='%2371717a'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,7 @@
 </head>
 <body>
   <div class="page-shell" id="pageShell">
-    <!-- Floating Glass Navigation Pill -->
+    <!-- Minimal Floating Navigation Pill -->
     <header class="header">
       <nav class="navbar" aria-label="Navigasi utama">
         <a href="#home" class="brand" id="brandLink">
@@ -41,7 +41,7 @@
               height="6.2"
               rx="3.1"
               transform="rotate(-52 6 14)"
-              fill="url(#logoGradA)"
+              fill="#f4f4f5"
             />
             <rect
               x="12.5"
@@ -50,23 +50,14 @@
               height="6.2"
               rx="3.1"
               transform="rotate(-52 12.5 22.8)"
-              fill="url(#logoGradB)"
+              fill="#71717a"
             />
-            <defs>
-              <linearGradient id="logoGradA" x1="6" y1="14" x2="22" y2="20" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FFFFFF" />
-                <stop offset="1" stop-color="#C9C9D1" />
-              </linearGradient>
-              <linearGradient id="logoGradB" x1="12.5" y1="22.8" x2="28.5" y2="29" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#ECECF0" />
-                <stop offset="1" stop-color="#A6A6AE" />
-              </linearGradient>
-            </defs>
           </svg>
           <span class="brand-name" data-brand-name>VielS</span>
         </a>
 
         <ul class="nav-links" id="navLinks">
+          <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
           <li>
             <button type="button" class="nav-link is-active" data-nav="Beranda" id="navHome">
               Beranda
@@ -99,9 +90,8 @@
             aria-controls="mobileDrawer"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
+              <line x1="5" y1="8" x2="19" y2="8" />
+              <line x1="5" y1="16" x2="19" y2="16" />
             </svg>
           </button>
 
@@ -115,12 +105,12 @@
           >
             <span class="avatar-circle">
               <svg class="avatar-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="8.2" r="4.1" />
-                <path d="M4.6 19.6c0-3.7 3.3-6.1 7.4-6.1s7.4 2.4 7.4 6.1a.9.9 0 0 1-.9.9H5.5a.9.9 0 0 1-.9-.9Z" />
+                <circle cx="12" cy="8.5" r="3.8" />
+                <path d="M5.2 19.2c0-3.4 3-5.6 6.8-5.6s6.8 2.2 6.8 5.6a.8.8 0 0 1-.8.8H6a.8.8 0 0 1-.8-.8Z" />
               </svg>
             </span>
             <svg class="chevron-icon" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M4 6.2 8 10.2 12 6.2" />
+              <path d="M4.5 6.4 8 9.9 11.5 6.4" />
             </svg>
           </button>
 
@@ -155,9 +145,9 @@
       <button type="button" class="nav-link" data-nav="Harga">Harga</button>
     </div>
 
-    <!-- Main Hero Section with Layered Glass Artwork -->
+    <!-- Hero: One Clear Focus + Original Curved Glass Background (Parallax) -->
     <section class="hero-wrapper" id="home">
-      <div class="bg-artwork" aria-hidden="true">
+      <div class="bg-artwork" id="bgArtwork" aria-hidden="true">
         <svg
           viewBox="0 0 1600 900"
           preserveAspectRatio="xMidYMid slice"
@@ -221,87 +211,88 @@
 
           <rect width="1600" height="900" fill="url(#topLeftGlow)" />
 
-          <path
-            d="M 1365 -20 C 1220 190 1050 470 960 920 L 1640 920 L 1640 -20 Z"
-            fill="url(#sweepLeftGrad)"
-          />
+          <g id="bgRibbonLayer">
+            <path
+              d="M 1365 -20 C 1220 190 1050 470 960 920 L 1640 920 L 1640 -20 Z"
+              fill="url(#sweepLeftGrad)"
+            />
 
-          <path
-            d="M 1390 -20 C 1295 160 1165 370 1152 630 C 1146 760 1185 860 1230 920 L 1640 920 L 1640 -20 Z"
-            fill="url(#rightTopDarkGrad)"
-          />
+            <path
+              d="M 1390 -20 C 1295 160 1165 370 1152 630 C 1146 760 1185 860 1230 920 L 1640 920 L 1640 -20 Z"
+              fill="url(#rightTopDarkGrad)"
+            />
 
-          <path
-            d="M 1388 -20 C 1292 162 1162 372 1148 632 C 1144 720 1158 800 1190 920"
-            fill="none"
-            stroke="url(#verticalEdgeHighlight)"
-            stroke-width="2.2"
-          />
+            <path
+              d="M 1388 -20 C 1292 162 1162 372 1148 632 C 1144 720 1158 800 1190 920"
+              fill="none"
+              stroke="url(#verticalEdgeHighlight)"
+              stroke-width="2.2"
+            />
 
-          <path
-            d="M 1372 -10 C 1272 175 1148 380 1134 620 C 1126 740 1102 830 1068 920 L 820 920 C 905 640 1085 280 1278 -10 Z"
-            fill="url(#ribbonSheen)"
-            opacity="0.72"
-          />
+            <path
+              d="M 1372 -10 C 1272 175 1148 380 1134 620 C 1126 740 1102 830 1068 920 L 820 920 C 905 640 1085 280 1278 -10 Z"
+              fill="url(#ribbonSheen)"
+              opacity="0.72"
+            />
+          </g>
 
-          <path
-            d="M 655 920 C 855 620 1190 405 1640 342 L 1640 920 Z"
-            fill="url(#lowerWaveGrad)"
-          />
+          <g id="bgWaveLayer">
+            <path
+              d="M 655 920 C 855 620 1190 405 1640 342 L 1640 920 Z"
+              fill="url(#lowerWaveGrad)"
+            />
 
-          <path
-            d="M 1640 375 C 1410 385 1230 560 1218 790 C 1216 838 1222 882 1234 920 L 1640 920 Z"
-            fill="url(#domeGrad)"
-          />
+            <path
+              d="M 1640 375 C 1410 385 1230 560 1218 790 C 1216 838 1222 882 1234 920 L 1640 920 Z"
+              fill="url(#domeGrad)"
+            />
 
-          <path
-            d="M 1640 375 C 1410 385 1230 560 1218 790 C 1216 838 1222 882 1234 920"
-            fill="none"
-            stroke="rgba(255,255,255,0.12)"
-            stroke-width="1.2"
-          />
+            <path
+              d="M 1640 375 C 1410 385 1230 560 1218 790 C 1216 838 1222 882 1234 920"
+              fill="none"
+              stroke="rgba(255,255,255,0.12)"
+              stroke-width="1.2"
+            />
 
-          <path
-            d="M 655 920 C 855 620 1190 405 1640 342"
-            fill="none"
-            stroke="url(#diagonalEdgeHighlight)"
-            stroke-width="10"
-            opacity="0.1"
-          />
+            <path
+              d="M 655 920 C 855 620 1190 405 1640 342"
+              fill="none"
+              stroke="url(#diagonalEdgeHighlight)"
+              stroke-width="10"
+              opacity="0.1"
+            />
 
-          <path
-            d="M 655 920 C 855 620 1190 405 1640 342"
-            fill="none"
-            stroke="url(#diagonalEdgeHighlight)"
-            stroke-width="4.5"
-            opacity="0.18"
-          />
+            <path
+              d="M 655 920 C 855 620 1190 405 1640 342"
+              fill="none"
+              stroke="url(#diagonalEdgeHighlight)"
+              stroke-width="4.5"
+              opacity="0.18"
+            />
 
-          <path
-            d="M 655 920 C 855 620 1190 405 1640 342"
-            fill="none"
-            stroke="url(#diagonalEdgeHighlight)"
-            stroke-width="1.75"
-          />
+            <path
+              d="M 655 920 C 855 620 1190 405 1640 342"
+              fill="none"
+              stroke="url(#diagonalEdgeHighlight)"
+              stroke-width="1.75"
+            />
+          </g>
         </svg>
       </div>
 
       <div class="bg-vignette" aria-hidden="true"></div>
 
       <div class="hero">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="badge-emblem" aria-hidden="true"></span>
-            <span class="badge-text">Booking Instan • Real-Time</span>
-          </div>
+        <div class="hero-content" id="heroCopy">
+          <p class="hero-eyebrow" id="heroEyebrow">Sewa Lapangan Badminton</p>
 
-          <h1 class="hero-title">
-            <span class="hero-title-line hero-title-line--primary">Booking Cepat.</span>
-            <span class="hero-title-line hero-title-line--secondary">Langsung Main.</span>
+          <h1 class="hero-title" data-word-reveal="hero">
+            <span class="hero-title-line">Booking Cepat.</span>
+            <span class="hero-title-line hero-title-line--muted">Langsung Main.</span>
           </h1>
 
           <p class="hero-subtitle">
-            Cek jadwal kosong, pilih lapangan terbaik, dan amankan slot main badmintonmu tanpa ribet.
+            Cek jadwal kosong, pilih lapangan, dan amankan slot mainmu dalam hitungan detik.
           </p>
 
           <div class="hero-actions">
@@ -313,7 +304,7 @@
               </svg>
             </button>
 
-            <button type="button" class="btn btn-secondary" id="btnHeroCourts">
+            <button type="button" class="btn btn-ghost" id="btnHeroCourts">
               Lihat Lapangan
             </button>
           </div>
@@ -323,16 +314,16 @@
       <div class="hero-fade" aria-hidden="true"></div>
     </section>
 
-    <!-- Main Scrollable Content -->
+    <!-- Main Content: Calm, Minimalist Grid -->
     <main class="main-content">
       <!-- Lapangan Section -->
       <section class="page-section" id="lapangan" aria-labelledby="lapanganHeading">
         <div class="section-inner">
           <div class="section-header">
-            <div class="section-badge">Pilihan Lapangan</div>
-            <h2 class="section-title" id="lapanganHeading">Pilih Lapangan Terbaikmu</h2>
+            <p class="section-eyebrow">01 / Lapangan</p>
+            <h2 class="section-title" id="lapanganHeading" data-word-reveal="scroll">Pilih lapangan terbaikmu</h2>
             <p class="section-subtitle">
-              Seluruh lapangan menggunakan karpet vinyl standar BWF dengan pencahayaan LED merata dan anti-silau.
+              Karpet vinyl standar BWF dengan pencahayaan LED merata dan anti-silau.
             </p>
           </div>
 
@@ -346,14 +337,14 @@
       <section class="page-section" id="jadwal" aria-labelledby="jadwalHeading">
         <div class="section-inner">
           <div class="section-header">
-            <div class="section-badge">Cek Ketersediaan</div>
-            <h2 class="section-title" id="jadwalHeading">Jadwal &amp; Slot Lapangan</h2>
+            <p class="section-eyebrow">02 / Jadwal</p>
+            <h2 class="section-title" id="jadwalHeading" data-word-reveal="scroll">Cek slot tersedia</h2>
             <p class="section-subtitle">
-              Pilih lapangan, tanggal, dan jam main yang tersedia. Kamu bisa memilih lebih dari satu slot sekaligus.
+              Pilih lapangan, tanggal, dan satu atau beberapa jam bermain.
             </p>
           </div>
 
-          <div class="glass-card schedule-panel">
+          <div class="surface-panel schedule-panel" data-motion-card>
             <div class="schedule-controls">
               <div class="court-tabs" id="courtTabs" role="tablist" aria-label="Pilih lapangan">
                 <!-- Diisi dari config.js -->
@@ -378,18 +369,18 @@
 
             <div class="schedule-summary">
               <div class="summary-details">
-                <div class="summary-label">Ringkasan Pilihan</div>
-                <div class="summary-value" id="summarySelection">
-                  Belum ada slot dipilih — klik jam yang tersedia di atas.
-                </div>
+                <span class="summary-label">Ringkasan Pilihan</span>
+                <p class="summary-value" id="summarySelection">
+                  Belum ada slot dipilih.
+                </p>
               </div>
 
               <div class="summary-action">
                 <button type="button" class="btn-reset" id="btnResetSlots" hidden>
-                  Reset Pilihan
+                  Reset
                 </button>
                 <div class="summary-price-wrap">
-                  <span class="summary-label">Estimasi Total</span>
+                  <span class="summary-label">Total</span>
                   <strong class="summary-total" id="summaryTotal">Rp 0</strong>
                 </div>
                 <button type="button" class="btn btn-primary" id="btnProceedBooking" disabled>
@@ -409,10 +400,10 @@
       <section class="page-section" id="harga" aria-labelledby="hargaHeading">
         <div class="section-inner">
           <div class="section-header">
-            <div class="section-badge">Tarif Transparan</div>
-            <h2 class="section-title" id="hargaHeading">Daftar Harga &amp; Paket</h2>
+            <p class="section-eyebrow">03 / Harga</p>
+            <h2 class="section-title" id="hargaHeading" data-word-reveal="scroll">Tarif transparan</h2>
             <p class="section-subtitle">
-              Tidak ada biaya tersembunyi. Pilih tarif reguler sesuai waktu bermain atau paket member bulanan lebih hemat.
+              Tanpa biaya tersembunyi. Pilih tarif per jam atau paket member bulanan.
             </p>
           </div>
 
@@ -420,8 +411,8 @@
             <!-- Diisi dari config.js -->
           </div>
 
-          <div class="glass-card addons-bar">
-            <div class="addons-title">Sewa &amp; Perlengkapan Tambahan</div>
+          <div class="addons-strip" data-motion-card>
+            <span class="addons-strip-label">Tambahan</span>
             <div class="addons-list" id="addonsBarList">
               <!-- Diisi dari config.js -->
             </div>
@@ -431,12 +422,12 @@
 
       <!-- FAQ Section -->
       <section class="page-section page-section--compact" id="faq" aria-labelledby="faqHeading">
-        <div class="section-inner">
-          <div class="section-header">
-            <div class="section-badge">Ketentuan &amp; Bantuan</div>
-            <h2 class="section-title" id="faqHeading">Pertanyaan Umum</h2>
+        <div class="section-inner faq-layout">
+          <div class="section-header faq-header">
+            <p class="section-eyebrow">04 / FAQ</p>
+            <h2 class="section-title" id="faqHeading" data-word-reveal="scroll">Pertanyaan umum</h2>
             <p class="section-subtitle">
-              Informasi singkat seputar pembayaran, perubahan jadwal, dan aturan bermain.
+              Seputar pembayaran, reschedule, dan ketentuan bermain.
             </p>
           </div>
 
@@ -447,7 +438,7 @@
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Minimal Footer -->
     <footer class="footer">
       <div class="footer-inner">
         <div class="footer-grid">
@@ -460,34 +451,8 @@
                 xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true"
               >
-                <rect
-                  x="6"
-                  y="14"
-                  width="16"
-                  height="6.2"
-                  rx="3.1"
-                  transform="rotate(-52 6 14)"
-                  fill="url(#footerLogoGradA)"
-                />
-                <rect
-                  x="12.5"
-                  y="22.8"
-                  width="16"
-                  height="6.2"
-                  rx="3.1"
-                  transform="rotate(-52 12.5 22.8)"
-                  fill="url(#footerLogoGradB)"
-                />
-                <defs>
-                  <linearGradient id="footerLogoGradA" x1="6" y1="14" x2="22" y2="20" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#FFFFFF" />
-                    <stop offset="1" stop-color="#C9C9D1" />
-                  </linearGradient>
-                  <linearGradient id="footerLogoGradB" x1="12.5" y1="22.8" x2="28.5" y2="29" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#ECECF0" />
-                    <stop offset="1" stop-color="#A6A6AE" />
-                  </linearGradient>
-                </defs>
+                <rect x="6" y="14" width="16" height="6.2" rx="3.1" transform="rotate(-52 6 14)" fill="#f4f4f5" />
+                <rect x="12.5" y="22.8" width="16" height="6.2" rx="3.1" transform="rotate(-52 12.5 22.8)" fill="#71717a" />
               </svg>
               <span class="brand-name" data-brand-name>VielS</span>
             </a>
@@ -507,14 +472,14 @@
           </div>
 
           <div class="footer-col">
-            <h3 class="footer-heading">Jam Operasional</h3>
+            <h3 class="footer-heading">Jam Buka</h3>
             <ul class="footer-info" id="footerHours">
               <!-- Diisi dari config.js -->
             </ul>
           </div>
 
           <div class="footer-col">
-            <h3 class="footer-heading">Lokasi &amp; Kontak</h3>
+            <h3 class="footer-heading">Kontak</h3>
             <ul class="footer-info footer-contact" id="footerContact">
               <!-- Diisi dari config.js -->
             </ul>
@@ -643,7 +608,7 @@
           </div>
 
           <p class="receipt-note">
-            Lanjutkan dengan mengirim bukti booking ini ke WhatsApp admin untuk konfirmasi jadwal dan pembayaran.
+            Kirim bukti booking ini ke WhatsApp admin untuk konfirmasi jadwal dan pembayaran.
           </p>
 
           <div class="receipt-actions">
@@ -660,7 +625,7 @@
                 <path d="M9.5 4.5 14 9l-4.5 4.5" />
               </svg>
             </a>
-            <button type="button" class="btn btn-secondary modal-submit" data-close-modal>
+            <button type="button" class="btn btn-ghost modal-submit" data-close-modal>
               Tutup
             </button>
           </div>
@@ -668,6 +633,12 @@
       </div>
     </div>
   </div>
+
+  <!-- Animation & Smooth Scroll Libraries -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
 
   <script src="config.js"></script>
   <script src="script.js"></script>

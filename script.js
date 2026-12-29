@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VielS — Interactive Behavior (Driven by SITE_CONFIG)
+   VielS — Interactive Behavior + Lenis + GSAP ScrollTrigger + Motion
    ========================================================================== */
 
 (function () {
@@ -8,6 +8,9 @@
     console.error('SITE_CONFIG tidak ditemukan. Pastikan config.js dimuat sebelum script.js.');
     return;
   }
+
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // --- Helpers ---
   function formatRupiah(amount) {
@@ -45,7 +48,6 @@
     return day === 0 || day === 6;
   }
 
-  // Group consecutive hours into neat ranges: [8,9,18,19] -> "08:00–10:00, 18:00–20:00"
   function formatTimeRanges(hours) {
     if (!hours || hours.length === 0) return '-';
     const sorted = Array.from(hours).sort((a, b) => a - b);
@@ -82,17 +84,21 @@
     return `${cfg.brand.bookingPrefix}-${num}`;
   }
 
+  function getNavOffset() {
+    return window.innerWidth <= 960 ? 80 : 88;
+  }
+
   const COURT_DIAGRAM_SVG = `
     <svg class="court-diagram" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="20" y="14" width="240" height="92" rx="4" stroke="rgba(255,255,255,0.48)" stroke-width="1.5" />
-      <rect x="34" y="14" width="212" height="92" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
-      <line x1="20" y1="26" x2="260" y2="26" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
-      <line x1="20" y1="94" x2="260" y2="94" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
-      <line x1="140" y1="10" x2="140" y2="110" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-dasharray="4 3" />
-      <line x1="106" y1="14" x2="106" y2="106" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
-      <line x1="174" y1="14" x2="174" y2="106" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
-      <line x1="20" y1="60" x2="106" y2="60" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
-      <line x1="174" y1="60" x2="260" y2="60" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+      <rect x="20" y="14" width="240" height="92" rx="4" stroke="rgba(244,244,245,0.42)" stroke-width="1.4" />
+      <rect x="34" y="14" width="212" height="92" stroke="rgba(244,244,245,0.18)" stroke-width="1" />
+      <line x1="20" y1="26" x2="260" y2="26" stroke="rgba(244,244,245,0.18)" stroke-width="1" />
+      <line x1="20" y1="94" x2="260" y2="94" stroke="rgba(244,244,245,0.18)" stroke-width="1" />
+      <line x1="140" y1="10" x2="140" y2="110" stroke="rgba(244,244,245,0.85)" stroke-width="1.8" stroke-dasharray="4 3" />
+      <line x1="106" y1="14" x2="106" y2="106" stroke="rgba(244,244,245,0.24)" stroke-width="1" />
+      <line x1="174" y1="14" x2="174" y2="106" stroke="rgba(244,244,245,0.24)" stroke-width="1" />
+      <line x1="20" y1="60" x2="106" y2="60" stroke="rgba(244,244,245,0.24)" stroke-width="1" />
+      <line x1="174" y1="60" x2="260" y2="60" stroke="rgba(244,244,245,0.24)" stroke-width="1" />
     </svg>
   `;
 
@@ -104,6 +110,8 @@
   `;
 
   // --- DOM References ---
+  const navLinksWrap = document.getElementById('navLinks');
+  const navIndicator = document.getElementById('navIndicator');
   const navButtons = document.querySelectorAll('[data-nav]');
   const mobileToggle = document.getElementById('mobileToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -146,10 +154,23 @@
   const courtMap = new Map(cfg.courts.map((c) => [c.id, c]));
   let activeCourtId = cfg.courts[0]?.id || 'court-1';
   let selectedHours = new Set();
-  let checkoutContext = null; // { title, slotLabel, baseTotal, isPackage }
+  let checkoutContext = null;
   let selectedAddonIds = new Set();
   let selectedPaymentId = cfg.paymentMethods[0]?.id || 'qris';
   let toastTimer = null;
+  let lenis = null;
+
+  // --- Smooth Scroll Helper (Lenis when available, native fallback) ---
+  function scrollToTarget(targetId) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    const offset = targetId === 'home' ? 0 : -getNavOffset();
+    if (lenis) {
+      lenis.scrollTo(el, { offset, duration: 1.05 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 
   // --- Toast ---
   function showToast(message) {
@@ -194,8 +215,8 @@
     if (footerContact) {
       footerContact.innerHTML = `
         <li>${escapeHtml(cfg.contact.address)}</li>
-        <li>WhatsApp: <strong>${escapeHtml(cfg.contact.whatsappDisplay)}</strong></li>
-        <li>Instagram: <strong>${escapeHtml(cfg.contact.instagram)}</strong></li>
+        <li>WA: <strong>${escapeHtml(cfg.contact.whatsappDisplay)}</strong></li>
+        <li>IG: <strong>${escapeHtml(cfg.contact.instagram)}</strong></li>
         <li>
           <a href="${escapeHtml(cfg.contact.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="footer-maps-link">
             Buka di Google Maps
@@ -220,22 +241,22 @@
           ? `<img class="court-photo" src="${escapeHtml(court.image)}" alt="${escapeHtml(court.name)}" loading="lazy" />`
           : COURT_DIAGRAM_SVG;
         const tagClass = court.featured ? 'court-tag court-tag--light' : 'court-tag';
-        const btnClass = court.featured ? 'btn btn-primary court-btn' : 'btn btn-secondary court-btn';
+        const btnClass = court.featured ? 'btn btn-primary court-btn' : 'btn btn-ghost court-btn';
         const btnInner = court.featured
-          ? `<span>Pilih &amp; Cek Jadwal</span>${ARROW_SVG}`
-          : 'Pilih &amp; Cek Jadwal';
+          ? `<span>Pilih Jadwal</span>${ARROW_SVG}`
+          : 'Pilih Jadwal';
 
         return `
-          <article class="glass-card court-card${court.featured ? ' court-card--featured' : ''}">
+          <article class="court-card${court.featured ? ' court-card--featured' : ''}" data-motion-card>
             <div class="${visualClass}">
+              <span class="court-number">${escapeHtml(court.number)}</span>
               <span class="${tagClass}">${escapeHtml(court.tag)}</span>
               ${visualMedia}
-              <span class="court-number">${escapeHtml(court.number)}</span>
             </div>
             <div class="court-body">
               <div class="court-top">
                 <h3 class="court-name">${escapeHtml(court.name)}</h3>
-                <div class="court-price">Mulai <strong>${formatCompactRate(court.dayRate)}</strong><span>/jam</span></div>
+                <div class="court-price"><strong>${formatCompactRate(court.dayRate)}</strong>/jam</div>
               </div>
               <p class="court-desc">${escapeHtml(court.description)}</p>
               <ul class="spec-list">
@@ -289,7 +310,7 @@
     if (pricingGrid) {
       pricingGrid.innerHTML = cfg.pricingPlans
         .map((plan) => {
-          const btnClass = plan.featured ? 'btn btn-primary price-btn' : 'btn btn-secondary price-btn';
+          const btnClass = plan.featured ? 'btn btn-primary price-btn' : 'btn btn-ghost price-btn';
           const btnInner = plan.featured
             ? `<span>${escapeHtml(plan.ctaLabel)}</span>${ARROW_SVG}`
             : escapeHtml(plan.ctaLabel);
@@ -298,7 +319,7 @@
             : '';
 
           return `
-            <article class="glass-card price-card${plan.featured ? ' price-card--featured' : ''}">
+            <article class="price-card${plan.featured ? ' price-card--featured' : ''}" data-motion-card>
               ${badgeHtml}
               <div class="price-plan">${escapeHtml(plan.name)}</div>
               <div class="price-meta">${escapeHtml(plan.meta)}</div>
@@ -461,7 +482,7 @@
     const dateStr = scheduleDate.value;
 
     if (sorted.length === 0 || !court) {
-      summarySelection.textContent = 'Belum ada slot dipilih — klik jam yang tersedia di atas.';
+      summarySelection.textContent = 'Belum ada slot dipilih.';
       summaryTotal.textContent = 'Rp 0';
       btnProceedBooking.disabled = true;
       btnResetSlots.hidden = true;
@@ -470,7 +491,7 @@
 
     const total = sorted.reduce((sum, h) => sum + getSlotRate(activeCourtId, h, dateStr), 0);
     const rangeLabel = formatTimeRanges(sorted);
-    summarySelection.textContent = `${court.name} • ${formatDateID(dateStr)} • ${rangeLabel} (${sorted.length} jam)`;
+    summarySelection.textContent = `${court.name} · ${formatDateID(dateStr)} · ${rangeLabel} (${sorted.length} jam)`;
     summaryTotal.textContent = formatRupiah(total);
     btnProceedBooking.disabled = false;
     btnResetSlots.hidden = false;
@@ -507,8 +528,8 @@
         btn.classList.add('is-selected');
       }
 
-      const timeStr = `${String(h).padStart(2, '0')}:00 - ${String(h + 1).padStart(2, '0')}:00`;
-      const metaText = isBooked ? 'Terisi' : `${Math.round(rate / 1000)}rb / jam`;
+      const timeStr = `${String(h).padStart(2, '0')}:00 – ${String(h + 1).padStart(2, '0')}:00`;
+      const metaText = isBooked ? 'Terisi' : `${Math.round(rate / 1000)}rb`;
       btn.innerHTML = `<span class="slot-time">${timeStr}</span><span class="slot-meta">${metaText}</span>`;
 
       if (!isBooked) {
@@ -544,13 +565,28 @@
     renderSlots();
 
     if (shouldScroll) {
-      const jadwalEl = document.getElementById('jadwal');
-      if (jadwalEl) jadwalEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToTarget('jadwal');
       showToast(`Menampilkan jadwal ${courtMap.get(courtId).name}`);
     }
   }
 
-  // --- Navigation & Scroll Tracking ---
+  // --- Sliding Nav Indicator (animate-ui style) ---
+  function moveNavIndicator(label) {
+    if (!navLinksWrap || !navIndicator) return;
+    const activeBtn = navLinksWrap.querySelector(`.nav-link[data-nav="${label}"]`);
+    if (!activeBtn || activeBtn.offsetWidth === 0) return;
+    navIndicator.style.width = `${activeBtn.offsetWidth}px`;
+    navIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    navIndicator.style.opacity = '1';
+  }
+
+  function updateActivePill(label) {
+    navButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.nav === label);
+    });
+    moveNavIndicator(label);
+  }
+
   const SECTION_MAP = {
     Beranda: 'home',
     Lapangan: 'lapangan',
@@ -558,22 +594,12 @@
     Harga: 'harga',
   };
 
-  function updateActivePill(label) {
-    navButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.nav === label);
-    });
-  }
-
   function setActiveNav(label) {
     updateActivePill(label);
     mobileDrawer.classList.remove('is-open');
     mobileToggle.setAttribute('aria-expanded', 'false');
-
     const targetId = SECTION_MAP[label];
-    if (targetId) {
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (targetId) scrollToTarget(targetId);
   }
 
   navButtons.forEach((btn) => {
@@ -583,12 +609,16 @@
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const targetId = link.getAttribute('href').slice(1);
-      const targetEl = targetId ? document.getElementById(targetId) : null;
-      if (targetEl) {
+      if (targetId && document.getElementById(targetId)) {
         e.preventDefault();
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToTarget(targetId);
       }
     });
+  });
+
+  window.addEventListener('resize', () => {
+    const activeBtn = navLinksWrap?.querySelector('.nav-link.is-active');
+    if (activeBtn) moveNavIndicator(activeBtn.dataset.nav);
   });
 
   const observedSections = ['home', 'lapangan', 'jadwal', 'harga']
@@ -613,7 +643,7 @@
           if (label) updateActivePill(label);
         }
       },
-      { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-28% 0px -56% 0px', threshold: [0.1, 0.35, 0.6] }
     );
     observedSections.forEach((el) => observer.observe(el));
   }
@@ -692,23 +722,18 @@
 
     bookingModal.classList.add('is-open');
     bookingModal.setAttribute('aria-hidden', 'false');
+    if (lenis) lenis.stop();
     closeProfileDropdown();
   }
 
   function closeBookingModal() {
     bookingModal.classList.remove('is-open');
     bookingModal.setAttribute('aria-hidden', 'true');
+    if (lenis) lenis.start();
   }
 
-  btnHeroBook.addEventListener('click', () => {
-    const jadwalEl = document.getElementById('jadwal');
-    if (jadwalEl) jadwalEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  btnHeroCourts.addEventListener('click', () => {
-    const lapanganEl = document.getElementById('lapangan');
-    if (lapanganEl) lapanganEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  btnHeroBook.addEventListener('click', () => scrollToTarget('jadwal'));
+  btnHeroCourts.addEventListener('click', () => scrollToTarget('lapangan'));
 
   btnResetSlots.addEventListener('click', () => {
     selectedHours.clear();
@@ -724,7 +749,7 @@
 
     openCheckoutModal({
       title: court.name,
-      slotLabel: `${formatDateID(dateStr)} • ${formatTimeRanges(sorted)} (${sorted.length} jam)`,
+      slotLabel: `${formatDateID(dateStr)} · ${formatTimeRanges(sorted)} (${sorted.length} jam)`,
       baseTotal,
       isPackage: false,
     });
@@ -791,10 +816,198 @@
     btnSendWhatsApp.href = `https://wa.me/${cfg.contact.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
 
     bookingModalTitle.textContent = 'Ringkasan Booking';
-    bookingModalSubtitle.textContent = 'Simpan kode booking dan lanjutkan konfirmasi via WhatsApp.';
+    bookingModalSubtitle.textContent = 'Simpan kode booking dan kirim ke WhatsApp admin.';
     bookingForm.hidden = true;
     bookingReceipt.hidden = false;
   });
+
+  // --- Subtle Pointer Sheen on Cards (lightweight animate-ui feel) ---
+  function initPointerSheen() {
+    document.querySelectorAll('.court-card, .price-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+      });
+    });
+  }
+
+  // --- Split Headings Into Words for GSAP Word-by-Word Reveal ---
+  function splitWords(el) {
+    const lineSpans = el.querySelectorAll('.hero-title-line');
+    const targets = lineSpans.length > 0 ? Array.from(lineSpans) : [el];
+    const allWordInners = [];
+
+    targets.forEach((node) => {
+      const text = node.textContent.trim();
+      if (!text) return;
+      const words = text.split(/\s+/);
+      node.innerHTML = words
+        .map(
+          (w) =>
+            `<span class="word-mask"><span class="word-inner">${escapeHtml(w)}</span></span>`
+        )
+        .join(' ');
+      node.querySelectorAll('.word-inner').forEach((w) => allWordInners.push(w));
+    });
+
+    return allWordInners;
+  }
+
+  // --- Initialize Lenis, GSAP + ScrollTrigger, and Motion ---
+  function initAnimations() {
+    if (prefersReducedMotion) return;
+
+    // 1. Lenis Smooth Scroll
+    if (typeof window.Lenis === 'function') {
+      lenis = new window.Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.5,
+      });
+    }
+
+    // 2. GSAP + ScrollTrigger (Word-by-Word Reveal & Hero Art Parallax)
+    if (window.gsap && window.ScrollTrigger) {
+      const gsap = window.gsap;
+      gsap.registerPlugin(window.ScrollTrigger);
+
+      if (lenis) {
+        lenis.on('scroll', window.ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // Hero heading word-by-word reveal on load
+      const heroTitle = document.querySelector('[data-word-reveal="hero"]');
+      if (heroTitle) {
+        const heroWords = splitWords(heroTitle);
+        gsap.from(heroWords, {
+          yPercent: 112,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.085,
+          ease: 'power3.out',
+          delay: 0.08,
+        });
+      }
+
+      // Subtle fade-in for supporting hero copy & art stage
+      gsap.from(['#heroEyebrow', '.hero-subtitle', '.hero-actions'], {
+        y: 16,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: 'power2.out',
+        delay: 0.2,
+      });
+
+      // Scroll-triggered word-by-word reveal for section headings
+      document.querySelectorAll('[data-word-reveal="scroll"]').forEach((heading) => {
+        const words = splitWords(heading);
+        gsap.from(words, {
+          yPercent: 115,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.055,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+
+      // Subtle parallax depth across the curved glass background layers
+      const heroTrigger = {
+        trigger: '#home',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      };
+
+      gsap.to('#bgRibbonLayer', { y: -24, ease: 'none', scrollTrigger: heroTrigger });
+      gsap.to('#bgWaveLayer', { y: -48, ease: 'none', scrollTrigger: heroTrigger });
+      gsap.to('#heroCopy', { y: -38, opacity: 0.52, ease: 'none', scrollTrigger: heroTrigger });
+    } else if (lenis) {
+      // Fallback RAF loop for Lenis when GSAP isn't available
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    // 3. Motion (Card entrances + tactile hover spring effects)
+    if (window.Motion && typeof window.Motion.animate === 'function') {
+      const { animate, inView, stagger } = window.Motion;
+
+      // Entrance stagger for cards in each section (run once per group)
+      const animatedOnce = new Set();
+      const groupSelectors = ['#courtsGrid', '#pricingGrid'];
+      groupSelectors.forEach((selector) => {
+        const container = document.querySelector(selector);
+        if (!container) return;
+        const cards = container.querySelectorAll('[data-motion-card]');
+        if (cards.length === 0) return;
+
+        if (typeof inView === 'function') {
+          inView(
+            container,
+            () => {
+              if (animatedOnce.has(container)) return;
+              animatedOnce.add(container);
+              animate(
+                cards,
+                { opacity: [0, 1], y: [24, 0] },
+                {
+                  duration: 0.65,
+                  delay: typeof stagger === 'function' ? stagger(0.08) : 0,
+                  ease: [0.22, 1, 0.36, 1],
+                }
+              );
+            },
+            { amount: 0.15 }
+          );
+        }
+      });
+
+      // Entrance for standalone panels (schedule panel & addons strip)
+      document.querySelectorAll('.schedule-panel, .addons-strip').forEach((panel) => {
+        if (typeof inView === 'function') {
+          inView(
+            panel,
+            () => {
+              if (animatedOnce.has(panel)) return;
+              animatedOnce.add(panel);
+              animate(
+                panel,
+                { opacity: [0, 1], y: [20, 0] },
+                { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+              );
+            },
+            { amount: 0.15 }
+          );
+        }
+      });
+
+      // Motion hover lift on court & pricing cards
+      document.querySelectorAll('.court-card, .price-card').forEach((card) => {
+        card.addEventListener('pointerenter', () => {
+          animate(card, { y: -4 }, { duration: 0.28, ease: [0.22, 1, 0.36, 1] });
+        });
+        card.addEventListener('pointerleave', () => {
+          animate(card, { y: 0 }, { duration: 0.32, ease: [0.22, 1, 0.36, 1] });
+        });
+      });
+    }
+  }
 
   // --- Init ---
   renderBrandAndFooter();
@@ -815,4 +1028,12 @@
   }
 
   renderSlots();
+  initPointerSheen();
+  initAnimations();
+
+  // Position sliding indicator once fonts/layout settle
+  requestAnimationFrame(() => moveNavIndicator('Beranda'));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => moveNavIndicator('Beranda'));
+  }
 })();
